@@ -33,6 +33,11 @@ export const TaskItem: React.FC<TaskItemProps> = ({ task, onToggleStatus, onDele
         }}>
           {task.status}
         </span>
+        {task.description && (
+          <p style={{ margin: '5px 0 0 0', fontSize: '14px', color: '#666' }}>
+            {task.description}
+          </p>
+        )}
       </div>
 
       <div style={{ display: 'flex', gap: '5px' }}>

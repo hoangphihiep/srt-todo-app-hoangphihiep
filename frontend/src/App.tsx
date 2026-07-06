@@ -22,9 +22,9 @@ function App() {
     loadTasks();
   }, []);
 
-  const handleAddTask = async (title: string) => {
+  const handleAddTask = async (title: string, description: string) => {
     try {
-      await api.createTask(title);
+      await api.createTask(title, description);
       toast.success('Thêm công việc thành công!');
       loadTasks();
     } catch (error) {
@@ -57,7 +57,7 @@ function App() {
   };
 
   return (
-    <div style={{ maxWidth: '600px', margin: '50px auto', fontFamily: 'sans-serif' }}>
+    <div style={{ maxWidth: '600px', margin: '50px auto', padding: '0 20px', fontFamily: 'sans-serif' }}>
       <Toaster position="top-right" />
       
       <h2>✅ Quản lý Công việc (SRT Test)</h2>

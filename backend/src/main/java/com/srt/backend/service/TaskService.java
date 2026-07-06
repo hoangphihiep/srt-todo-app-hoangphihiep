@@ -8,7 +8,10 @@ import com.srt.backend.repository.TaskRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 @Service
 @RequiredArgsConstructor
@@ -17,17 +20,17 @@ public class TaskService {
     private final TaskRepository taskRepository;
     private final TaskMapper taskMapper;
 
-    public List<TaskResponseDTO> getAllTasks(String status) {
-        List<Task> tasks;
+    public Page<TaskResponseDTO> getAllTasks(String status, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
+        Page<Task> tasks;
+        
         if (status != null && !status.trim().isEmpty()) {
-            tasks = taskRepository.findByStatus(status);
+            tasks = taskRepository.findByStatus(status, pageable);
         } else {
-            tasks = taskRepository.findAll();
+            tasks = taskRepository.findAll(pageable);
         }
 
-        return tasks.stream()
-                .map(taskMapper::toResponseDTO)
-                .toList();
+        return tasks.map(taskMapper::toResponseDTO);
     }
 
     public TaskResponseDTO createTask(TaskRequestDTO dto) {
