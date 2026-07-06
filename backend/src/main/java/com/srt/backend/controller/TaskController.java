@@ -9,7 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
 import java.util.Map;
 
 @RestController
@@ -21,8 +21,12 @@ public class TaskController {
     private final TaskService taskService;
 
     @GetMapping
-    public ResponseEntity<List<TaskResponseDTO>> getAllTasks(@RequestParam(required = false) String status) {
-        return ResponseEntity.ok(taskService.getAllTasks(status));
+    public ResponseEntity<Page<TaskResponseDTO>> getAllTasks(
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        return ResponseEntity.ok(taskService.getAllTasks(status, keyword, page, size));
     }
 
     @PostMapping
