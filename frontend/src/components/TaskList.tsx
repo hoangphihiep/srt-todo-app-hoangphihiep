@@ -6,9 +6,10 @@ interface TaskListProps {
   tasks: Task[];
   onToggleStatus: (id: number, currentStatus: string) => Promise<void>;
   onDelete: (id: number) => Promise<void>;
+  onUpdate: (id: number, title: string, description: string) => Promise<void>;
 }
 
-export const TaskList: React.FC<TaskListProps> = ({ tasks, onToggleStatus, onDelete }) => {
+export const TaskList: React.FC<TaskListProps> = ({ tasks, onToggleStatus, onDelete, onUpdate }) => {
   if (tasks.length === 0) {
     return <p style={{ color: 'gray' }}>Chưa có công việc nào. Hãy thêm mới nhé!</p>;
   }
@@ -21,6 +22,7 @@ export const TaskList: React.FC<TaskListProps> = ({ tasks, onToggleStatus, onDel
           task={task} 
           onToggleStatus={onToggleStatus} 
           onDelete={onDelete} 
+          onUpdate={onUpdate}
         />
       ))}
     </ul>

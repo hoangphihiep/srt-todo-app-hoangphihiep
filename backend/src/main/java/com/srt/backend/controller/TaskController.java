@@ -23,9 +23,10 @@ public class TaskController {
     @GetMapping
     public ResponseEntity<Page<TaskResponseDTO>> getAllTasks(
             @RequestParam(required = false) String status,
+            @RequestParam(required = false) String keyword,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
-        return ResponseEntity.ok(taskService.getAllTasks(status, page, size));
+        return ResponseEntity.ok(taskService.getAllTasks(status, keyword, page, size));
     }
 
     @PostMapping

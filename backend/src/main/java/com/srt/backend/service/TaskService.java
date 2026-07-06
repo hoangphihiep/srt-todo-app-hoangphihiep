@@ -20,15 +20,13 @@ public class TaskService {
     private final TaskRepository taskRepository;
     private final TaskMapper taskMapper;
 
-    public Page<TaskResponseDTO> getAllTasks(String status, int page, int size) {
+    public Page<TaskResponseDTO> getAllTasks(String status, String keyword, int page, int size) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdAt"));
-        Page<Task> tasks;
         
-        if (status != null && !status.trim().isEmpty()) {
-            tasks = taskRepository.findByStatus(status, pageable);
-        } else {
-            tasks = taskRepository.findAll(pageable);
-        }
+        String finalStatus = (status != null && !status.trim().isEmpty()) ? status : null;
+        String finalKeyword = (keyword != null && !keyword.trim().isEmpty()) ? keyword : null;
+        
+        Page<Task> tasks = taskRepository.findTasks(finalStatus, finalKeyword, pageable);
 
         return tasks.map(taskMapper::toResponseDTO);
     }
